@@ -12,10 +12,19 @@ const errorHandler = require("./middleware/errorHandler");
 dotenv.config();
 
 const app = express();
-const allowedClientOrigins = (process.env.CLIENT_URL || "")
-  .split(",")
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+const allowedClientOrigins = [
+  "https://harivitthalindustriesipvtltd.in",
+  "https://www.harivitthalindustriesipvtltd.in",
+  "https://harivitthal-industries-i-pvt-ltd.vercel.app",
+  "http://localhost:5173",
+];
+
+app.use(
+  cors({
+    origin: allowedClientOrigins,
+    credentials: true,
+  })
+);
 
 // Security middleware
 app.use(helmet());
